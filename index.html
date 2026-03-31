@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Casa Dental - Premium Dental Care</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=Almarai:wght@300;400;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://js.pusher.com/8.2.0/pusher.min.js"></script>
+</head>
+
+<body class="dark-theme en">
+    <div class="app-container">
+
+        <!-- ==================== AUTH SCREEN ==================== -->
+        <div id="auth-screen" class="screen active">
+            <div class="auth-bg-effects">
+                <div class="bg-circle c1"></div>
+                <div class="bg-circle c2"></div>
+                <div class="bg-circle c3"></div>
+            </div>
+            <div class="auth-container">
+                <div class="auth-logo">
+                    <div class="logo-icon-large">
+                        <div class="logo-ring"></div>
+                        <span>CD</span>
+                    </div>
+                    <h1 class="brand-name">Casa Dental</h1>
+                    <p class="brand-tagline" data-i18n="brand-tagline">Premium Dental Care</p>
+                </div>
+
+                <div class="auth-header-actions">
+                    <button id="lang-toggle-auth" class="icon-btn" title="Change Language">
+                        <i class="fas fa-globe"></i>
+                    </button>
+                    <button id="theme-toggle-auth" class="icon-btn" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login" data-i18n="login">Login</button>
+                    <button class="auth-tab" data-tab="register" data-i18n="register">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <label data-i18n="email-label">Email</label>
+                        <input type="email" id="login-email" required placeholder="email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="password-label">Password</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" data-i18n="login-btn">Login</button>
+                    <p class="auth-footer" data-i18n="no-account">Don't have an account? <span data-tab="register"
+                            class="link">Register</span></p>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label data-i18n="full-name">Full Name</label>
+                        <input type="text" id="reg-name" required placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="email-label">Email</label>
+                        <input type="email" id="reg-email" required placeholder="email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="phone-label">Phone Number</label>
+                        <div class="phone-input-group">
+                            <select id="reg-country-code">
+                                <option value="+20">🇪🇬 +20</option>
+                                <option value="+966">🇸🇦 +966</option>
+                                <option value="+971">🇦🇪 +971</option>
+                                <option value="+965">🇰🇼 +965</option>
+                                <option value="+974">🇶🇦 +974</option>
+                                <option value="+973">🇧🇭 +973</option>
+                                <option value="+962">🇯🇴 +962</option>
+                                <option value="+961">🇱🇧 +961</option>
+                                <option value="+1">🇺🇸 +1</option>
+                                <option value="+44">🇬🇧 +44</option>
+                            </select>
+                            <input type="tel" id="reg-phone" required placeholder="1xxxxxxxx">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="age-label">Age</label>
+                        <input type="number" id="reg-age" required placeholder="25" min="1" max="120">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="gender-label">Gender</label>
+                        <select id="reg-gender" required>
+                            <option value="" data-i18n="select-gender">Select Gender</option>
+                            <option value="male" data-i18n="male">Male</option>
+                            <option value="female" data-i18n="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="password-label">Password</label>
+                        <input type="password" id="reg-password" required placeholder="••••••••" minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="hear-about">How did you hear about us?</label>
+                        <select id="reg-hear">
+                            <option value="whatsapp" data-i18n="via-whatsapp">WhatsApp</option>
+                            <option value="instagram" data-i18n="via-instagram">Instagram</option>
+                            <option value="friend" data-i18n="via-friend">Friend</option>
+                            <option value="ad" data-i18n="via-ad">Advertisement</option>
+                            <option value="google" data-i18n="via-google">Google Search</option>
+                            <option value="facebook" data-i18n="via-facebook">Facebook</option>
+                            <option value="other" data-i18n="via-other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="medical-history-label">Medical & Dental History</label>
+                        <textarea id="reg-history" rows="3"
+                            placeholder="Any medical conditions, allergies, medications, previous dental work..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="chief-complaint">Chief Complaint</label>
+                        <div class="complaint-options">
+                            <label class="chip-option"><input type="checkbox" value="pain"> <span
+                                    data-i18n="complaint-pain">Pain</span></label>
+                            <label class="chip-option"><input type="checkbox" value="cavity"> <span
+                                    data-i18n="complaint-cavity">Cavity</span></label>
+                            <label class="chip-option"><input type="checkbox" value="orthodontics"> <span
+                                    data-i18n="complaint-ortho">Orthodontics</span></label>
+                            <label class="chip-option"><input type="checkbox" value="whitening"> <span
+                                    data-i18n="complaint-whitening">Whitening</span></label>
+                            <label class="chip-option"><input type="checkbox" value="implant"> <span
+                                    data-i18n="complaint-implant">Implant</span></label>
+                            <label class="chip-option"><input type="checkbox" value="checkup"> <span
+                                    data-i18n="complaint-checkup">Checkup</span></label>
+                            <label class="chip-option"><input type="checkbox" value="other"> <span
+                                    data-i18n="complaint-other">Other</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="complaint-image">Upload image for your complaint (Optional)</label>
+                        <div class="upload-area" id="complaint-upload-area">
+                            <input type="file" id="reg-complaint-image" accept="image/*" hidden>
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span data-i18n="tap-upload">Tap to upload</span>
+                            <img id="complaint-preview" class="upload-preview" style="display:none">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="has-insurance">Do you have health insurance?</label>
+                        <select id="reg-insurance">
+                            <option value="no" data-i18n="no">No</option>
+                            <option value="yes" data-i18n="yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="reg-insurance-upload" style="display:none">
+                        <label data-i18n="upload-insurance-card">Upload Insurance Card</label>
+                        <div class="upload-area" id="insurance-upload-area">
+                            <input type="file" id="reg-insurance-image" accept="image/*" hidden>
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span data-i18n="tap-upload">Tap to upload</span>
+                            <img id="insurance-preview" class="upload-preview" style="display:none">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" data-i18n="register-btn">Create
+                        Account</button>
+                    <p class="auth-footer" data-i18n="have-account">Already have an account? <span data-tab="login"
+                            class="link">Login</span></p>
+                </form>
+            </div>
+        </div>
+
+        <!-- ==================== MAIN APP ==================== -->
+        <div id="main-app" class="screen">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <button id="menu-toggle" class="icon-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="logo-mini">
+                        <span class="logo-text">Casa Dental</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button id="lang-toggle" class="icon-btn" title="Change Language">
+                        <i class="fas fa-globe"></i>
+                    </button>
+                    <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="notifications-btn" class="icon-btn" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notif-badge" style="display:none">0</span>
+                    </button>
+                    <div class="user-avatar" id="user-menu-btn">
+                        <span id="user-initial">U</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Side Menu -->
+            <div id="side-menu" class="side-menu">
+                <div class="side-menu-header">
+                    <div class="user-info">
+                        <div class="user-avatar-large">
+                            <span id="menu-user-initial">U</span>
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name" id="menu-user-name">User</span>
+                            <span class="user-email" id="menu-user-email">user@email.com</span>
+                        </div>
+                    </div>
+                    <button id="close-menu" class="icon-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <nav class="side-nav">
+                    <a href="#" class="nav-item active" data-page="home"><i class="fas fa-home"></i><span
+                            data-i18n="nav-home">Home</span></a>
+                    <a href="#" class="nav-item" data-page="appointments"><i class="fas fa-calendar-alt"></i><span
+                            data-i18n="nav-appointments">Appointments</span></a>
+                    <a href="#" class="nav-item" data-page="profile"><i class="fas fa-user"></i><span
+                            data-i18n="nav-profile">My Profile</span></a>
+                    <a href="#" class="nav-item" data-page="history"><i class="fas fa-history"></i><span
+                            data-i18n="nav-history">History</span></a>
+                    <a href="#" class="nav-item" data-page="loyalty"><i class="fas fa-gift"></i><span
+                            data-i18n="nav-loyalty">Rewards</span></a>
+                    <a href="#" class="nav-item" data-page="about"><i class="fas fa-info-circle"></i><span
+                            data-i18n="nav-about">About Us</span></a>
+                    <a href="#" class="nav-item" data-page="contact"><i class="fas fa-phone"></i><span
+                            data-i18n="nav-contact">Contact</span></a>
+                    <a href="#" class="nav-item" data-page="reviews"><i class="fas fa-star"></i><span
+                            data-i18n="nav-reviews">Reviews</span></a>
+                    <div class="nav-divider"></div>
+                    <a href="#" class="nav-item" id="admin-link" style="display:none"><i class="fas fa-cog"></i><span
+                            data-i18n="nav-admin">Admin Panel</span></a>
+                    <a href="#" class="nav-item" id="logout-btn"><i class="fas fa-sign-out-alt"></i><span
+                            data-i18n="nav-logout">Logout</span></a>
+                </nav>
+            </div>
+            <div id="menu-overlay" class="menu-overlay"></div>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- ===== HOME PAGE ===== -->
+                <div id="page-home" class="page active">
+                    <!-- Welcome Banner -->
+                    <div class="welcome-banner" id="welcome-banner">
+                        <div class="welcome-text">
+                            <span class="welcome-greeting" data-i18n="welcome-back">Welcome back</span>
+                            <h2 id="welcome-name">User</h2>
+                        </div>
+                        <div class="welcome-points">
+                            <span class="points-num" id="home-points">0</span>
+                            <span class="points-lbl" data-i18n="points">Points</span>
+                        </div>
+                    </div>
+
+                    <!-- Next Appointment Card -->
+                    <div class="next-appointment-card" id="next-appointment-card" style="display:none">
+                        <div class="card-header">
+                            <i class="fas fa-calendar-check"></i>
+                            <span data-i18n="next-appointment">Next Appointment</span>
+                        </div>
+                        <div class="card-body" id="next-appointment-body"></div>
+                    </div>
+
+                    <!-- Quick Actions Grid -->
+                    <div class="quick-actions">
+                        <h2 class="section-title" data-i18n="quick-actions">Quick Actions</h2>
+                        <div class="actions-grid">
+                            <div class="action-card" data-action="emergency">
+                                <div class="action-icon emergency"><i class="fas fa-ambulance"></i></div>
+                                <span data-i18n="action-emergency">Emergency</span>
+                            </div>
+                            <div class="action-card" data-action="online-consult">
+                                <div class="action-icon consult"><i class="fas fa-comments"></i></div>
+                                <span data-i18n="action-consult">Online Consult</span>
+                            </div>
+                            <div class="action-card" data-action="instructions">
+                                <div class="action-icon instructions"><i class="fas fa-file-medical"></i></div>
+                                <span data-i18n="action-instructions">Instructions</span>
+                            </div>
+                            <div class="action-card" data-action="treatments">
+                                <div class="action-icon treatments"><i class="fas fa-tooth"></i></div>
+                                <span data-i18n="action-treatments">Treatments</span>
+                            </div>
+                            <div class="action-card" data-action="tips">
+                                <div class="action-icon tips"><i class="fas fa-lightbulb"></i></div>
+                                <span data-i18n="action-tips">Tips</span>
+                            </div>
+                            <div class="action-card" data-action="gallery">
+                                <div class="action-icon gallery"><i class="fas fa-images"></i></div>
+                                <span data-i18n="action-gallery">Gallery</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media Bar -->
+                    <div class="social-bar">
+                        <a href="https://facebook.com/casadental" target="_blank" class="social-icon facebook"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/casadental" target="_blank" class="social-icon instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/201030020207" target="_blank" class="social-icon whatsapp"><i
+                                class="fab fa-whatsapp"></i></a>
+                        <a href="https://maps.google.com/?q=Dunes+Mall+Sheikh+Zayed+Cairo" target="_blank"
+                            class="social-icon maps"><i class="fas fa-map-marker-alt"></i></a>
+                    </div>
+
+                    <!-- Book Now CTA -->
+                    <div class="book-now-cta">
+                        <button class="btn btn-primary btn-large" id="book-now-btn">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span data-i18n="book-now">Book Now</span>
+                        </button>
+                    </div>
+
+                    <!-- Spin Wheel Promo -->
+                    <div class="spin-promo" id="spin-promo">
+                        <div class="promo-content">
+                            <div class="promo-icon">🎡</div>
+                            <h3 data-i18n="spin-title">Spin & Win!</h3>
+                            <p data-i18n="spin-desc">Try your luck and win amazing rewards</p>
+                            <button class="btn btn-gold" id="spin-btn" data-i18n="spin-now">Spin Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== APPOINTMENTS PAGE ===== -->
+                <div id="page-appointments" class="page">
+                    <h2 class="page-title" data-i18n="appointments-title">My Appointments</h2>
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="upcoming" data-i18n="upcoming">Upcoming</button>
+                        <button class="tab-btn" data-tab="past" data-i18n="past">Past</button>
+                    </div>
+                    <div class="appointments-list" id="appointments-list"></div>
+                    <div class="empty-state" id="appointments-empty" style="display:none">
+                        <i class="fas fa-calendar-times"></i>
+                        <p data-i18n="no-appointments">No appointments yet</p>
+                        <button class="btn btn-primary" id="book-first-btn" data-i18n="book-first">Book Your First
+                            Appointment</button>
+                    </div>
+                </div>
+
+                <!-- ===== PROFILE PAGE ===== -->
+                <div id="page-profile" class="page">
+                    <h2 class="page-title" data-i18n="profile-title">My Profile</h2>
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar"><span id="profile-initial">U</span></div>
+                            <div class="profile-info">
+                                <h3 id="profile-name">User Name</h3>
+                                <p id="profile-email">user@email.com</p>
+                            </div>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat-item"><span class="stat-value" id="profile-visits">0</span><span
+                                    class="stat-label" data-i18n="visits">Visits</span></div>
+                            <div class="stat-item"><span class="stat-value" id="profile-points">0</span><span
+                                    class="stat-label" data-i18n="points">Points</span></div>
+                            <div class="stat-item"><span class="stat-value" id="profile-referrals">0</span><span
+                                    class="stat-label" data-i18n="referrals">Referrals</span></div>
+                        </div>
+                        <div class="profile-section">
+                            <h3 data-i18n="personal-info">Personal Information</h3>
+                            <div class="info-grid">
+                                <div class="info-item"><label data-i18n="full-name">Full Name</label><span
+                                        id="info-name">-</span></div>
+                                <div class="info-item"><label data-i18n="phone-label">Phone</label><span
+                                        id="info-phone">-</span></div>
+                                <div class="info-item"><label data-i18n="age-label">Age</label><span
+                                        id="info-age">-</span></div>
+                                <div class="info-item"><label data-i18n="gender-label">Gender</label><span
+                                        id="info-gender">-</span></div>
+                            </div>
+                        </div>
+                        <div class="profile-section">
+                            <h3 data-i18n="medical-history">Medical History</h3>
+                            <div class="history-text" id="medical-history-text">
+                                <p data-i18n="no-medical-history">No medical history recorded yet.</p>
+                            </div>
+                            <button class="btn btn-outline" id="edit-history-btn" data-i18n="edit-history">Edit
+                                History</button>
+                        </div>
+                        <div class="profile-section">
+                            <h3 data-i18n="insurance-info">Insurance Information</h3>
+                            <div class="insurance-status" id="insurance-status"><span data-i18n="no-insurance">No
+                                    insurance on file</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== HISTORY PAGE ===== -->
+                <div id="page-history" class="page">
+                    <h2 class="page-title" data-i18n="history-title">Visit History</h2>
+                    <div class="history-timeline" id="history-timeline"></div>
+                    <div class="empty-state" id="history-empty" style="display:none">
+                        <i class="fas fa-history"></i>
+                        <p data-i18n="no-history">No visit history yet</p>
+                    </div>
+                </div>
+
+                <!-- ===== LOYALTY PAGE ===== -->
+                <div id="page-loyalty" class="page">
+                    <h2 class="page-title" data-i18n="loyalty-title">Rewards & Loyalty</h2>
+                    <div class="loyalty-card">
+                        <div class="loyalty-header">
+                            <div class="points-display"><span class="points-value" id="loyalty-points">0</span><span
+                                    class="points-label" data-i18n="loyalty-points">Loyalty Points</span></div>
+                            <div class="tier-badge" id="tier-badge"><span data-i18n="tier-bronze">Bronze</span></div>
+                        </div>
+                        <div class="points-breakdown">
+                            <div class="breakdown-item"><i class="fas fa-calendar-check"></i><span
+                                    data-i18n="points-visit">Points per visit:</span><strong>+50</strong></div>
+                            <div class="breakdown-item"><i class="fas fa-user-plus"></i><span
+                                    data-i18n="points-referral">Points per referral:</span><strong>+100</strong></div>
+                            <div class="breakdown-item"><i class="fas fa-birthday-cake"></i><span
+                                    data-i18n="points-birthday">Birthday bonus:</span><strong>+200</strong></div>
+                        </div>
+                        <div class="spin-wheel-section">
+                            <h3 data-i18n="spin-wheel-title">Lucky Spin Wheel</h3>
+                            <div class="wheel-container">
+                                <canvas id="wheel-canvas" width="300" height="300"></canvas>
+                                <button class="spin-button" id="wheel-spin-btn"><span
+                                        data-i18n="spin-button">SPIN</span></button>
+                            </div>
+                            <p class="spin-info" data-i18n="spin-info">Spin once daily for a chance to win discounts,
+                                free sessions, and bonus points!</p>
+                            <div class="spin-status"><span data-i18n="spins-left">Spins left today:</span><strong
+                                    id="spins-count">1</strong></div>
+                        </div>
+                        <div class="rewards-section">
+                            <h3 data-i18n="available-rewards">Available Rewards</h3>
+                            <div class="rewards-grid" id="rewards-grid"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== ABOUT PAGE ===== -->
+                <div id="page-about" class="page">
+                    <h2 class="page-title" data-i18n="about-title">About Casa Dental</h2>
+                    <div class="about-section">
+                        <div class="about-hero">
+                            <div class="about-hero-overlay">
+                                <h2>Casa Dental</h2>
+                                <p data-i18n="about-hero-text">Where your smile meets excellence</p>
+                            </div>
+                        </div>
+                        <div class="about-card">
+                            <h3 data-i18n="clinic-location">Clinic Location</h3>
+                            <div class="location-info">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div><strong>Dunes Mall, Sheikh Zayed</strong>
+                                    <p>Cairo, Egypt</p>
+                                </div>
+                            </div>
+                            <div class="map-container">
+                                <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3454.5!2d30.97!3d30.01!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDAwJzM2LjAiTiAzMMKwNTgnMTIuMCJF!5e0!3m2!1sen!2seg!4v1234567890"
+                                    width="100%" height="200" style="border:0; border-radius:12px;" allowfullscreen=""
+                                    loading="lazy"></iframe>
+                            </div>
+                        </div>
+                        <div class="about-card">
+                            <h3 data-i18n="contact-info">Contact Information</h3>
+                            <div class="contact-list">
+                                <div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+201030020207">+20
+                                        103 002 0207</a></div>
+                                <div class="contact-item"><i class="fab fa-whatsapp"></i><a
+                                        href="https://wa.me/201030020207" target="_blank">WhatsApp Us</a></div>
+                                <div class="contact-item"><i class="fas fa-clock"></i><span
+                                        data-i18n="working-hours">Working Hours: Sat-Thu 10AM-9PM</span></div>
+                            </div>
+                        </div>
+                        <div class="about-card">
+                            <h3 data-i18n="meet-team">Meet Our Team</h3>
+                            <div class="team-grid" id="team-grid"></div>
+                        </div>
+                        <div class="about-card">
+                            <h3 data-i18n="clinic-gallery">Clinic Gallery</h3>
+                            <div class="gallery-grid" id="clinic-gallery"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== CONTACT PAGE ===== -->
+                <div id="page-contact" class="page">
+                    <h2 class="page-title" data-i18n="contact-title">Contact Us</h2>
+                    <div class="contact-card">
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label data-i18n="subject-label">Subject</label>
+                                <select id="contact-subject" required>
+                                    <option value="" data-i18n="select-subject">Select Subject</option>
+                                    <option value="general" data-i18n="general-inquiry">General Inquiry</option>
+                                    <option value="appointment" data-i18n="appointment-inquiry">Appointment Inquiry
+                                    </option>
+                                    <option value="complaint" data-i18n="complaint">Complaint</option>
+                                    <option value="feedback" data-i18n="feedback">Feedback</option>
+                                    <option value="other" data-i18n="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="message-label">Message</label>
+                                <textarea id="contact-message" rows="5" required
+                                    placeholder="Write your message..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full" data-i18n="send-message">Send
+                                Message</button>
+                        </form>
+                    </div>
+                    <div class="contact-options">
+                        <a href="https://wa.me/201030020207" target="_blank" class="contact-option whatsapp"><i
+                                class="fab fa-whatsapp"></i><span data-i18n="contact-whatsapp">Chat on
+                                WhatsApp</span></a>
+                        <a href="tel:+201030020207" class="contact-option phone"><i class="fas fa-phone"></i><span
+                                data-i18n="contact-call">Call Us</span></a>
+                    </div>
+                </div>
+
+                <!-- ===== REVIEWS PAGE ===== -->
+                <div id="page-reviews" class="page">
+                    <h2 class="page-title" data-i18n="reviews-title">Patient Reviews</h2>
+                    <div class="reviews-summary">
+                        <div class="rating-big">
+                            <span class="rating-value" id="avg-rating">0</span>
+                            <div class="stars" id="avg-stars"></div>
+                            <span class="rating-count" id="reviews-count" data-i18n="no-reviews-count">No reviews
+                                yet</span>
+                        </div>
+                    </div>
+                    <div class="write-review-section">
+                        <button class="btn btn-primary" id="write-review-btn" data-i18n="write-review">Write a
+                            Review</button>
+                    </div>
+                    <div class="reviews-list" id="reviews-list"></div>
+                    <div class="empty-state" id="reviews-empty" style="display:none">
+                        <i class="fas fa-star"></i>
+                        <p data-i18n="no-reviews">No reviews yet. Be the first!</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- ==================== MODALS ==================== -->
+
+        <!-- Book Appointment Modal -->
+        <div id="book-modal" class="modal">
+            <div class="modal-content glass">
+                <header class="modal-header">
+                    <h3 data-i18n="book-appointment-title">Book Appointment</h3>
+                    <button class="close-modal">&times;</button>
+                </header>
+                <form id="book-form">
+                    <div class="form-group">
+                        <label data-i18n="appointment-type">Appointment Type</label>
+                        <select id="book-type" required>
+                            <option value="" data-i18n="select-type">Select Type</option>
+                            <option value="cleaning" data-i18n="type-cleaning">Cleaning</option>
+                            <option value="consultation" data-i18n="type-consultation">Consultation</option>
+                            <option value="implant" data-i18n="type-implant">Implant</option>
+                            <option value="orthodontics" data-i18n="type-orthodontics">Orthodontics</option>
+                            <option value="whitening" data-i18n="type-whitening">Whitening</option>
+                            <option value="emergency" data-i18n="type-emergency">Emergency</option>
+                            <option value="root-canal" data-i18n="type-root-canal">Root Canal</option>
+                            <option value="extraction" data-i18n="type-extraction">Extraction</option>
+                            <option value="crown" data-i18n="type-crown">Crown/Bridge</option>
+                            <option value="filling" data-i18n="type-filling">Filling</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="select-doctor">Select Doctor</label>
+                        <select id="book-doctor" required>
+                            <option value="" data-i18n="any-doctor">Any Available Doctor</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-i18n="preferred-date">Preferred Date</label>
+                            <input type="date" id="book-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="preferred-time">Preferred Time</label>
+                            <input type="time" id="book-time" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="chief-complaint">Chief Complaint / Reason</label>
+                        <textarea id="book-complaint" rows="3" placeholder="Describe your concern..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="upload-image">Upload Image (Optional)</label>
+                        <div class="upload-area" id="book-upload-area">
+                            <input type="file" id="book-image" accept="image/*" hidden>
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span data-i18n="tap-upload">Tap to upload</span>
+                            <img id="book-preview" class="upload-preview" style="display:none">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="has-insurance">Do you have health insurance?</label>
+                        <select id="book-insurance">
+                            <option value="no" data-i18n="no">No</option>
+                            <option value="yes" data-i18n="yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="insurance-upload-group" style="display:none">
+                        <label data-i18n="upload-insurance-card">Upload Insurance Card Image</label>
+                        <input type="file" id="book-insurance-image" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="payment-method">Payment Method</label>
+                        <select id="book-payment">
+                            <option value="clinic" data-i18n="pay-clinic">Cash at Clinic</option>
+                            <option value="online" data-i18n="pay-online">Online Payment</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-save" data-i18n="confirm-booking">Confirm Booking</button>
+                        <button type="button" class="btn btn-cancel close-modal" data-i18n="cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Emergency Modal -->
+        <div id="emergency-modal" class="modal">
+            <div class="modal-content glass">
+                <header class="modal-header">
+                    <h3 data-i18n="emergency-title">Emergency Booking</h3>
+                    <button class="close-modal">&times;</button>
+                </header>
+                <form id="emergency-form">
+                    <div class="emergency-alert">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span data-i18n="emergency-alert">For severe emergencies, please call us directly at +20 103 002
+                            0207</span>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="emergency-type">Emergency Type</label>
+                        <select id="emergency-type" required>
+                            <option value="" data-i18n="select-emergency">Select Emergency</option>
+                            <option value="severe-pain" data-i18n="severe-pain">Severe Pain</option>
+                            <option value="broken-tooth" data-i18n="broken-tooth">Broken Tooth</option>
+                            <option value="knocked-out" data-i18n="knocked-out">Knocked Out Tooth</option>
+                            <option value="bleeding" data-i18n="bleeding">Excessive Bleeding</option>
+                            <option value="swelling" data-i18n="swelling">Severe Swelling</option>
+                            <option value="other" data-i18n="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="describe-emergency">Describe Your Emergency</label>
+                        <textarea id="emergency-desc" rows="3" required placeholder="What happened?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="upload-emergency-image">Upload Photo</label>
+                        <div class="upload-area" id="emergency-upload-area">
+                            <input type="file" id="emergency-image" accept="image/*" hidden>
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span data-i18n="tap-upload">Tap to upload</span>
+                            <img id="emergency-preview" class="upload-preview" style="display:none">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="preferred-time-emergency">When do you need to be seen?</label>
+                        <select id="emergency-urgency" required>
+                            <option value="now" data-i18n="right-now">Right Now</option>
+                            <option value="today" data-i18n="today">Today</option>
+                            <option value="tomorrow" data-i18n="tomorrow">Tomorrow</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-danger" data-i18n="send-emergency">Send Emergency
+                            Request</button>
+                        <button type="button" class="btn btn-cancel close-modal" data-i18n="cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Online Consultation Modal -->
+        <div id="consult-modal" class="modal">
+            <div class="modal-content glass full-width">
+                <header class="modal-header">
+                    <h3 data-i18n="consult-title">Online Consultation</h3>
+                    <button class="close-modal">&times;</button>
+                </header>
+                <div class="consult-container">
+                    <div class="consult-messages" id="consult-messages">
+                        <div class="system-message">
+                            <span data-i18n="consult-welcome">Welcome to online consultation. Our doctors will respond
+                                shortly.</span>
+                        </div>
+                    </div>
+                    <div class="consult-input-area">
+                        <input type="text" id="consult-input" placeholder="Type your question...">
+                        <button class="btn btn-primary" id="consult-send-btn"><i
+                                class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions Modal -->
+        <div id="instructions-modal" class="modal">
+            <div class="modal-content glass">
+                <header class="modal-header">
+                    <h3 data-i18n="instructions-title">Post-Procedure Instructions</h3>
+                    <button class="close-modal">&times;</button>
+                </header>
+                <div class="instructions-list" id="instructions-list"></div>
+            </div>
+        </div>
+
+        <!-- Treatments Modal -->
+        <div id="treatments-modal" class="modal">
+            <div class="modal-content glass">
+                <header class="modal-header">
+                    <h3 data-i18n="treatments-title">Our Treatments</h3>
+                    <button class="close-modal">&times;</button>
+                </header>
+                <div class="treatments-list" id="treatments-list"></div>
+            </div>
+        </div>
+
+        <!-- Tips Modal -->
+        <div id="tips-modal" class="modal">
+            <div class="modal-content glass">
+                <header class="modal-header">
+                    <h3 data-i18n="tips-title">Dental Care Tips</h3>
+                    <button class="close-modal">&times;</button>
+                </header>
+                <div class="tips-list" id="tips-list"></div>
+            </div>
+        </div>
+
+        <!-- Gallery Modal -->
+        <div id="gallery-modal" class="modal">
+            <div class="modal-content glass full-width">
+                <header class="modal-header">
+                    <h3 data-i18n="gallery-title">Gallery & Meet the Team</h3>
+                    <button class="close-modal">&times;</button>
+                </header>
+                <div class="gallery-tabs">
+                    <button class="gallery-tab active" data-gtab="photos" data-i18n="photos">Photos</button>
+                    <button class="gallery-tab" data-gtab="team" data-i18n="meet-team">Meet the Team</button>
+                </div>
+                <div class="gallery-viewer active" id="gallery-photos"></div>
+                <div class="gallery-viewer" id="gallery-team"></div>
+            </div>
+        </div>
+
+        <!-- Spin Wheel Modal -->
+        <div id="spin-modal" class="modal">
+            <div class="modal-content glass">
+                <header class="modal-header">
+                    <h3 data-i18n="spin-win-title">Spin & Win!</h3>
+                    <button class="close-modal">&times;</button>
+                </header>
+                <div class="spin-modal-content">
+                    <div class="wheel-wrapper">
+                        <canvas id="spin-canvas" width="350" height="350"></canvas>
+                        <div class="spin-pointer"></div>
+                    </div>
+                    <button class="btn btn-gold btn-large" id="spin-modal-btn" data-i18n="spin-now">Spin Now!</button>
+                    <div class="spin-result" id="spin-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Write Review Modal -->
+        <div id="review-modal" class="modal">
+            <div class="modal-content glass">
+                <header class="modal-header">
+                    <h3 data-i18n="write-review-title">Write a Review</h3>
+                    <button class="close-modal">&times;</button>
+                </header>
+                <form id="review-form">
+                    <div class="form-group">
+                        <label data-i18n="rating-label">Your Rating</label>
+                        <div class="star-rating" id="star-rating">
+                            <span class="star active" data-rating="1">★</span>
+                            <span class="star active" data-rating="2">★</span>
+                            <span class="star active" data-rating="3">★</span>
+                            <span class="star active" data-rating="4">★</span>
+                            <span class="star active" data-rating="5">★</span>
+                        </div>
+                        <input type="hidden" id="review-rating" value="5">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="review-text">Your Review</label>
+                        <textarea id="review-text" rows="4" required placeholder="Share your experience..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-save" data-i18n="submit-review">Submit Review</button>
+                        <button type="button" class="btn btn-cancel close-modal" data-i18n="cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Edit Medical History Modal -->
+        <div id="history-edit-modal" class="modal">
+            <div class="modal-content glass">
+                <header class="modal-header">
+                    <h3 data-i18n="edit-history-title">Edit Medical History</h3>
+                    <button class="close-modal">&times;</button>
+                </header>
+                <form id="history-edit-form">
+                    <div class="form-group">
+                        <label data-i18n="medical-history-label">Medical & Dental History</label>
+                        <textarea id="edit-history-text" rows="6"
+                            placeholder="List any medical conditions, allergies, medications, previous dental work..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-save" data-i18n="save">Save</button>
+                        <button type="button" class="btn btn-cancel close-modal" data-i18n="cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Notifications Modal -->
+        <div id="notifications-modal" class="modal">
+            <div class="modal-content glass">
+                <header class="modal-header">
+                    <h3 data-i18n="notifications-title">Notifications</h3>
+                    <button class="close-modal">&times;</button>
+                </header>
+                <div class="notifications-list" id="notifications-list"></div>
+                <div class="empty-state" id="notif-empty" style="display:none">
+                    <i class="fas fa-bell-slash"></i>
+                    <p data-i18n="no-notifications">No notifications</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Panel Modal -->
+        <div id="admin-modal" class="modal">
+            <div class="modal-content glass admin-panel">
+                <header class="modal-header">
+                    <h3 data-i18n="admin-title">Admin Dashboard</h3>
+                    <button class="close-modal">&times;</button>
+                </header>
+                <div class="admin-container">
+                    <div class="admin-tabs">
+                        <button class="admin-tab active" data-tab="users" data-i18n="admin-users">Users</button>
+                        <button class="admin-tab" data-tab="doctors" data-i18n="admin-doctors">Doctors</button>
+                        <button class="admin-tab" data-tab="appointments"
+                            data-i18n="admin-appointments">Appointments</button>
+                        <button class="admin-tab" data-tab="content" data-i18n="admin-content">Content</button>
+                        <button class="admin-tab" data-tab="rewards" data-i18n="admin-rewards">Rewards</button>
+                        <button class="admin-tab" data-tab="reviews" data-i18n="admin-reviews">Reviews</button>
+                        <button class="admin-tab" data-tab="consult" data-i18n="admin-consult">Consults</button>
+                        <button class="admin-tab" data-tab="settings" data-i18n="admin-settings">Settings</button>
+                        <button class="admin-tab" data-tab="logs" data-i18n="admin-logs">Logs</button>
+                    </div>
+
+                    <!-- Users Tab -->
+                    <div class="admin-content active" id="admin-users">
+                        <div class="admin-section">
+                            <h4 data-i18n="all-users">All Users</h4>
+                            <div class="admin-table-wrapper">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th data-i18n="name">Name</th>
+                                            <th data-i18n="email">Email</th>
+                                            <th data-i18n="phone">Phone</th>
+                                            <th data-i18n="role">Role</th>
+                                            <th data-i18n="actions">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-users-list"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="admin-section">
+                            <h4 data-i18n="add-admin">Add Admin/Staff</h4>
+                            <form id="add-admin-form" class="inline-form">
+                                <input type="text" id="admin-name-input" placeholder="Name" required>
+                                <input type="email" id="admin-email-input" placeholder="Email" required>
+                                <input type="password" id="admin-pass-input" placeholder="Password" required>
+                                <select id="admin-role-input">
+                                    <option value="admin" data-i18n="role-admin">Full Admin</option>
+                                    <option value="doctor" data-i18n="role-doctor">Doctor</option>
+                                    <option value="manager" data-i18n="role-manager">Manager</option>
+                                    <option value="receptionist" data-i18n="role-receptionist">Receptionist</option>
+                                </select>
+                                <button type="submit" class="btn btn-primary" data-i18n="add">Add</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Doctors Tab -->
+                    <div class="admin-content" id="admin-doctors">
+                        <div class="admin-section">
+                            <h4 data-i18n="manage-doctors">Manage Doctors</h4>
+                            <form id="add-doctor-form" class="inline-form">
+                                <input type="text" id="doctor-name" placeholder="Doctor Name" required>
+                                <input type="text" id="doctor-specialty" placeholder="Specialty" required>
+                                <input type="text" id="doctor-image" placeholder="Image URL">
+                                <button type="submit" class="btn btn-primary" data-i18n="add">Add</button>
+                            </form>
+                            <div class="admin-grid" id="admin-doctors-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- Appointments Tab -->
+                    <div class="admin-content" id="admin-appointments">
+                        <div class="admin-section">
+                            <h4 data-i18n="all-appointments">All Appointments</h4>
+                            <div class="admin-table-wrapper">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th data-i18n="patient">Patient</th>
+                                            <th data-i18n="type">Type</th>
+                                            <th data-i18n="doctor">Doctor</th>
+                                            <th data-i18n="date">Date</th>
+                                            <th data-i18n="time">Time</th>
+                                            <th data-i18n="status">Status</th>
+                                            <th data-i18n="actions">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-appointments-list"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Tab -->
+                    <div class="admin-content" id="admin-content">
+                        <div class="admin-section">
+                            <h4 data-i18n="instructions-content">Instructions Content</h4>
+                            <div id="admin-instructions-list"></div>
+                            <form id="add-instruction-form" class="inline-form">
+                                <input type="text" id="instruction-title" placeholder="Title" required>
+                                <textarea id="instruction-content" placeholder="Content" rows="3" required></textarea>
+                                <button type="submit" class="btn btn-primary" data-i18n="add">Add</button>
+                            </form>
+                        </div>
+                        <div class="admin-section">
+                            <h4 data-i18n="treatments-content">Treatments Content</h4>
+                            <div id="admin-treatments-list"></div>
+                            <form id="add-treatment-form" class="inline-form">
+                                <input type="text" id="treatment-title" placeholder="Title" required>
+                                <textarea id="treatment-desc" placeholder="Description" rows="3" required></textarea>
+                                <input type="text" id="treatment-icon" placeholder="Icon class (e.g., fa-tooth)">
+                                <button type="submit" class="btn btn-primary" data-i18n="add">Add</button>
+                            </form>
+                        </div>
+                        <div class="admin-section">
+                            <h4 data-i18n="tips-content">Tips Content</h4>
+                            <div id="admin-tips-list"></div>
+                            <form id="add-tip-form" class="inline-form">
+                                <input type="text" id="tip-title" placeholder="Title" required>
+                                <textarea id="tip-content" placeholder="Content" rows="3" required></textarea>
+                                <button type="submit" class="btn btn-primary" data-i18n="add">Add</button>
+                            </form>
+                        </div>
+                        <div class="admin-section">
+                            <h4 data-i18n="gallery-content">Gallery Images</h4>
+                            <div id="admin-gallery-list"></div>
+                            <form id="add-gallery-form" class="inline-form">
+                                <input type="text" id="gallery-url" placeholder="Image URL" required>
+                                <button type="submit" class="btn btn-primary" data-i18n="add">Add</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Rewards Tab -->
+                    <div class="admin-content" id="admin-rewards">
+                        <div class="admin-section">
+                            <h4 data-i18n="spin-prizes">Spin Wheel Prizes</h4>
+                            <div id="admin-prizes-list"></div>
+                            <form id="add-prize-form" class="inline-form">
+                                <input type="text" id="prize-name" placeholder="Prize Name" required>
+                                <input type="text" id="prize-value" placeholder="Value (e.g., 10%, 50 points)">
+                                <select id="prize-type">
+                                    <option value="discount" data-i18n="discount">Discount</option>
+                                    <option value="points" data-i18n="points">Points</option>
+                                    <option value="free" data-i18n="free-session">Free Session</option>
+                                    <option value="try" data-i18n="try-again">Try Again</option>
+                                </select>
+                                <button type="submit" class="btn btn-primary" data-i18n="add">Add</button>
+                            </form>
+                        </div>
+                        <div class="admin-section">
+                            <h4 data-i18n="redeem-rewards">Redeemable Rewards</h4>
+                            <div id="admin-rewards-list"></div>
+                            <form id="add-reward-form" class="inline-form">
+                                <input type="text" id="reward-name" placeholder="Reward Name" required>
+                                <input type="number" id="reward-cost" placeholder="Points Cost" required>
+                                <input type="text" id="reward-desc" placeholder="Description">
+                                <button type="submit" class="btn btn-primary" data-i18n="add">Add</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Reviews Tab -->
+                    <div class="admin-content" id="admin-reviews">
+                        <div class="admin-section">
+                            <h4 data-i18n="manage-reviews">Manage Reviews</h4>
+                            <div id="admin-reviews-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- Consultations Tab -->
+                    <div class="admin-content" id="admin-consult">
+                        <div class="admin-section">
+                            <h4 data-i18n="consult-requests">Consultation Requests</h4>
+                            <div id="admin-consult-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div class="admin-content" id="admin-settings">
+                        <div class="admin-section">
+                            <h4 data-i18n="clinic-settings">Clinic Settings</h4>
+                            <div class="settings-grid">
+                                <div class="setting-item">
+                                    <label data-i18n="working-hours-start">Working Hours Start</label>
+                                    <input type="time" id="setting-start" value="10:00">
+                                </div>
+                                <div class="setting-item">
+                                    <label data-i18n="working-hours-end">Working Hours End</label>
+                                    <input type="time" id="setting-end" value="21:00">
+                                </div>
+                                <div class="setting-item">
+                                    <label data-i18n="whatsapp-number">WhatsApp Number</label>
+                                    <input type="text" id="setting-whatsapp" value="+201030020207">
+                                </div>
+                                <div class="setting-item">
+                                    <label data-i18n="clinic-address">Clinic Address</label>
+                                    <input type="text" id="setting-address" value="Dunes Mall, Sheikh Zayed, Cairo">
+                                </div>
+                                <div class="setting-item">
+                                    <label data-i18n="instagram-url">Instagram URL</label>
+                                    <input type="text" id="setting-instagram" value="https://instagram.com/casadental">
+                                </div>
+                                <div class="setting-item">
+                                    <label data-i18n="facebook-url">Facebook URL</label>
+                                    <input type="text" id="setting-facebook" value="https://facebook.com/casadental">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" id="save-settings-btn" data-i18n="save-settings">Save
+                                Settings</button>
+                        </div>
+                    </div>
+
+                    <!-- Logs Tab -->
+                    <div class="admin-content" id="admin-logs">
+                        <div class="admin-section">
+                            <h4 data-i18n="activity-logs">Activity Logs</h4>
+                            <div class="logs-list" id="admin-logs-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WhatsApp Float Button -->
+        <a href="https://wa.me/201030020207" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
